@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt History - PromptLab</title>
+    <!-- Link the main workspace style.css first -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- History specific tweaks -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/history.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-content" style="width: 100%; max-width: 1000px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 1rem; flex-direction: row;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="{{ url_for('home') }}" class="back-btn">← Back</a>
+                <h1 style="font-size: 1.8rem; text-align: left;">Prompt History</h1>
+            </div>
+            
+            <div class="header-actions">
+                <input type="text" id="searchInput" class="search-bar" placeholder="Search prompts...">
+                <select id="methodologyFilter" class="filter-dropdown">
+                    <option value="all">All Methodologies</option>
+                    <option value="rule_based">Roled-based</option>
+                    <option value="few_shot">Few-shot</option>
+                    <option value="constraint">Constraint-based</option>
+                    <option value="chaining">Chaining</option>
+                </select>
+                <button id="sortBtn" class="sort-btn">Newest First ↑</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" style="max-width: 1200px; width: 95%;">
+        {% if records %}
+            <div class="cards-grid" id="cardsGrid">
+                {% for record in records %}
+                <div class="history-card main-card" data-methodology="{{ record.methodology or 'rule_based' }}" data-date="{{ record.created_at }}">
+                    <div class="card-header">
+                        <span class="card-date">{{ record.created_at }}</span>
+                        <button class="delete-btn" onclick="deleteCard(this, {{ record.id }})" title="Remove">🗑️</button>
+                    </div>
+                    
+                    <div class="card-meta">
+                        <span class="meta-tag role-tag">Role: {{ record.detected_role }}</span>
+                        <span class="meta-tag method-tag">Method: {{ 'Roled-based' if record.methodology == 'rule_based' else record.methodology or 'Roled-based' }}</span>
+                        {% set score = record.clarity_score|int %}
+                        {% if score >= 80 %}
+                            <span class="meta-tag score-tag score-high">Score: {{ score }}</span>
+                        {% elif score >= 50 %}
+                            <span class="meta-tag score-tag score-medium">Score: {{ score }}</span>
+                        {% else %}
+                            <span class="meta-tag score-tag score-low">Score: {{ score }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="prompt-section">
+                        <h4>Original Prompt</h4>
+                        <div class="prompt-text">{{ record.original_prompt }}</div>
+                    </div>
+
+                    <div class="prompt-section improved-section">
+                        <h4>Improved Prompt</h4>
+                        <div class="prompt-text improved-text-bg">{{ record.improved_prompt }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="main-card empty-state">
+                <div class="empty-icon">📝</div>
+                <h2>No History Yet</h2>
+                <p class="helper-text">You haven't analyzed any prompts. Head back to the home page to start experimenting!</p>
+                <a href="{{ url_for('home') }}" class="analyze-btn" style="width: auto; padding: 1rem 2rem; margin-top: 1rem;">Analyze a Prompt</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <footer>
+        &copy; 2026 PromptLab Engineering Workbench • End-to-end encrypted
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/history.js') }}"></script>
+</body>
+</html>

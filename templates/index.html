@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptLab Engineering Workbench</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <h1>PromptLab Engineering Workbench</h1>
+            <div class="header-controls" style="display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 0.5rem;">
+                <a href="/history" class="history-nav-btn" style="background: #1F3864; color: #ffffff; text-decoration: none; padding: 0.4rem 1.2rem; border-radius: 100px; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.15); transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);" onmouseover="this.style.backgroundColor='#2b4d8a'; this.style.transform='translateY(-2px)'" onmouseout="this.style.backgroundColor='#1F3864'; this.style.transform='translateY(0)'">
+                    <span class="clipboard-icon">📋</span> History
+                </a>
+                <div class="model-badge">Engine: {{ model_name }}</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-card">
+            <textarea id="promptInput" placeholder="Enter your prompt here..."></textarea>
+
+            <div class="templates">
+                <div class="template-chip" onclick="useTemplate('Learning')"><span>📚</span> Learning</div>
+                <div class="template-chip" onclick="useTemplate('Coding')"><span>💻</span> Coding</div>
+                <div class="template-chip" onclick="useTemplate('Troubleshoot')"><span>🛠️</span> Troubleshoot</div>
+                <div class="template-chip" onclick="useTemplate('Writing')"><span>✍️</span> Writing</div>
+                <div class="template-chip" onclick="useTemplate('Summarize')"><span>📝</span> Summarize</div>
+                <div class="template-chip" onclick="useTemplate('Compare')"><span>⚖️</span> Compare</div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="analyze-btn" onclick="analyzePrompt()">Analyze Prompt</button>
+                <div class="methodologies-wrap">
+                    <button type="button" class="methodologies-btn" id="methodologiesBtn"
+                        onclick="toggleMethodologies()" aria-haspopup="true" aria-expanded="false">
+                        Methodologies
+                        <span class="methodologies-chevron" aria-hidden="true">▾</span>
+                    </button>
+                    <div class="methodologies-dropdown" id="methodologiesDropdown" role="menu" aria-hidden="true">
+                        <button type="button" class="methodology-option selected" role="menuitem"
+                            data-value="rule_based" onclick="selectMethodology('rule_based', this)">
+                            <span class="methodology-name">Roled-based Prompt</span>
+                            <span class="methodology-desc">Role, context, and format rules applied by default.</span>
+                        </button>
+                        <button type="button" class="methodology-option" role="menuitem" data-value="few_shot"
+                            onclick="selectMethodology('few_shot', this)">
+                            <span class="methodology-name">Few-shot Prompting</span>
+                            <span class="methodology-desc">In-context learning with example inputs and outputs.</span>
+                        </button>
+                        <button type="button" class="methodology-option" role="menuitem" data-value="constraint"
+                            onclick="selectMethodology('constraint', this)">
+                            <span class="methodology-name">Constraint-based Prompting</span>
+                            <span class="methodology-desc">Add explicit rules: length, format, and boundaries.</span>
+                        </button>
+                        <button type="button" class="methodology-option" role="menuitem" data-value="chaining"
+                            onclick="selectMethodology('chaining', this)">
+                            <span class="methodology-name">Prompt Chaining</span>
+                            <span class="methodology-desc">Break the task into sequential steps or sub-prompts.</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <p class="helper-text">Tip: Use “Act as…” for better role-based guidance.</p>
+        </div>
+
+        <div id="results" class="results-dashboard">
+            <!-- Dynamic Results Injection -->
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 PromptLab Engineering Workbench • End-to-end encrypted
+    </footer>
+
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner-container">
+            <div class="dot-spinner">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <p class="loading-label">Analyzing…</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
